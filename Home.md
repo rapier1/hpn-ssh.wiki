@@ -86,6 +86,5 @@ Otherwise type `patch -p1 < pathtopatch/patchfile`
 5. Type `configure && make`
 6. Type `make install`
 
+More detailed installation instructions are available from [Compilation and Installation](https://github.com/rapier1/hpn-ssh/wiki/Compilation-and-Installation) 
 <hr>
-
-***Problems with buffer_append_space in HPN-SSH.*** If you are experiencing disconnects due to a failure in buffer_append_space please let us know. We're currently tracking some problems with this and we're trying to gather more information to help resolve it. You may want to try using `-oHPNBufferSize=16384` to restrict the growth of the buffer. Let us know if that helps.
