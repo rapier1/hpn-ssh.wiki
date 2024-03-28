@@ -64,11 +64,9 @@ This is the 1st revision of the 14th major version of the HPN patch set. The HPN
 This cipher mode introduces multi-threading into the OpenSSH application in order to allow it to make full use of CPU resources available on multi-core systems. As the canonical distribution of OpenSSH is unable to make use of more than one core, high performance transfers can be bottlenecked by the cryptographic overhead. HPN12 dealt with this by the introduction of None Cipher Switching. However, this technique is limited to those users who are willing to allow their data to be transferred without encipherment. It also was, by design, limited to bulk data transfers which further restricts its value to some users. The MT-AES-CTR mode will allow users, on multicore platforms, to attain throughput rates comparable or equal to unencrypted data transfers. In both lab and real world tests throughput at full GigE line rates, with full encryption, were commonly seen.
 
 <figure>
-<img class=" size-full wp-image-254" src="/wp-content/uploads/2020/11/mt-aes-ctr-results.gif" alt="Image showing how MT AES-CTR breaks through the single core bottleneck" width="600" />
+<img class=" size-full wp-image-254" src="https://www.psc.edu/wp-content/uploads/2020/11/mt-aes-ctr-results.gif" alt="Image showing how MT AES-CTR breaks through the single core bottleneck" width="600" />
 <figcaption>Obviously, the MT AES-CTR mode cipher breaks through the single core bottleneck.</figcaption>
 </figure>
-
-_Obviously, the MT AES-CTR mode cipher breaks through the single core bottleneck._
 
 MT-AES-CTR produces a cipher-stream that is indistinguishable from the distributed Single Thread AES-CTR (ST-AES-CTR) mode cipher and is fully compatible with all other AES-CTR mode implementations. In other words, it's completely backward compatible and will function in heterogenous connections with no problem. However, it is important to note MT-AES-CTR does impose additional overhead and may impose a performance penalty on single core machines. Additionally, the MT-AES-CTR mode cipher replaces the default ST-AES-CTR mode cipher post authentication.
 
