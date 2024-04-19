@@ -66,14 +66,14 @@ And you'll probably want to disable standard ssh + have hpnssh listen on the sta
 # systemctl stop ssh
 # systemctl disable ssh
 # systemctl mask ssh   # <-- without masking it, it seems to start up anyway
-# echo "Port 22" > /etc/hpnssh/sshd_config.d/port22.conf
+# echo "Port 22" > /etc/hpnssh/sshd_config.d/port_22.conf
 # systemctl restart hpnssh
 ```
 
 Verify that hpn-ssh is now listening on both port 22 and port 2222:
 
 ```
-# # ss -nltp | grep 22
+# ss -nltp | grep 22
 LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("hpnsshd",pid=6633,fd=5))                                                                                                        
 LISTEN 0      128          0.0.0.0:2222      0.0.0.0:*    users:(("hpnsshd",pid=6633,fd=3))                                                                                                        
 LISTEN 0      128             [::]:22           [::]:*    users:(("hpnsshd",pid=6633,fd=6))                                                                                                        
@@ -117,4 +117,24 @@ This *will probably* break future upgrades of the ssh package though, so maybe d
 
 # VERY dangerous stuff below this.  DO NOT do this in a production environment 
 
-Info on enabling the none cipher can go here
+## Enabling the "none" cipher (no encryption) on the server
+
+```
+# echo "NoneEnabled yes" > /etc/hpnssh/sshd_config.d/none_cipher.conf
+# echo "NoneMacEnabled yes" >> /etc/hpnssh/sshd_config.d/none_cipher.conf
+# systemctl restart hpnssh
+```
+
+## Blanket override of ssh to use the "none" cipher
+
+This will TURN OFF over the wire encryption when this Proxmox server sends stuff to other hpn-ssh hosts.
+
+If you do this in a production environment, you could very well be fired.  ***Not joking.***
+
+```
+# mv /bin/ssh /bin/ssh.2
+# echo '#!/bin/env sh' > /bin/ssh
+# echo '' >> /bin/ssh
+# echo 'hpnssh -oNoneEnabled=yes -oNoneSwitch=yes $@' >> /bin/ssh
+# chmod +x /bin/ssh
+```
