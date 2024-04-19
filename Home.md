@@ -86,3 +86,7 @@ Otherwise type `patch -p1 < pathtopatch/patchfile`
 
 More detailed installation instructions are available from [Compilation and Installation](https://github.com/rapier1/hpn-ssh/wiki/Compilation-and-Installation) 
 <hr>
+
+### Other
+
+* [Wiki History](https://github.com/rapier1/hpn-ssh/wiki/_history) - See change history for the full wiki
