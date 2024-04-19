@@ -48,6 +48,8 @@ Create the link to the Proxmox centralised `known_hosts` file
 ```
 # cd /etc/hpnssh
 # ln -s /etc/pve/priv/known_hosts ssh_known_hosts
+# cd /root/.ssh
+# ln -s /etc/pve/priv/known_hosts known_hosts
 ```
 
 You'll probably want to copy the keys from the ssh install across to hpn-ssh, so minimise connectivity problems from other machines
