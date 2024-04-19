@@ -2,6 +2,8 @@
 
 This page assumes you have a fresh install of Proxmox 8.x, and are able to log in directly as the root user over ssh.
 
+Note - make sure you've created the Proxmox cluster for your nodes first, as installing hpn-ssh before establishing the cluster can screw things up. :wink:
+
 
 # Add the hpn-ssh repository
 
