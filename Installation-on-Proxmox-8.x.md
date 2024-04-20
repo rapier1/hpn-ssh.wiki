@@ -127,7 +127,29 @@ This *will probably* break future upgrades of the ssh package though, so maybe d
 # ln -s hpnscp scp
 ```
 
-# VERY dangerous stuff below this.  DO NOT do this in a production environment 
+# VERY dangerous stuff below this.  DO NOT do this in a production environment
+
+> [!IMPORTANT]
+> If you're just trying to increase VM migration speeds, and you don't need to worry about security, then Proxmox already has an "insecure"
+ option available without needing to use the none cipher.
+>
+> To enable insecure migrations, add this to your `/etc/pve/datacenter.cfg`:
+>
+> ```
+> migration: type=insecure,network=1.2.3.0/24
+> ```
+>
+> Make sure you change the network address on that line to be correct for your setup.
+>
+> With that enabled, transfers go much faster:
+>
+> ```
+> 2024-04-20 13:37:47 migration active, transferred 88.8 GiB of 120.0 GiB VM-state, 1.8 GiB/s
+> 2024-04-20 13:37:48 migration active, transferred 90.4 GiB of 120.0 GiB VM-state, 1.9 GiB/s
+> 2024-04-20 13:37:49 migration active, transferred 91.9 GiB of 120.0 GiB VM-state, 2.0 GiB/s
+> 2024-04-20 13:37:50 migration active, transferred 93.4 GiB of 120.0 GiB VM-state, 1.9 GiB/s
+> 2024-04-20 13:37:51 migration active, transferred 95.0 GiB of 120.0 GiB VM-state, 2.0 GiB/s
+> ```
 
 ## Enabling the "none" cipher (no encryption) on the server
 
@@ -139,9 +161,10 @@ This *will probably* break future upgrades of the ssh package though, so maybe d
 
 ## Blanket override of ssh to use the "none" cipher
 
-This will TURN OFF over the wire encryption when this Proxmox server sends stuff to other hpn-ssh hosts.
-
-If you do this in a production environment, you could very well be fired.  ***Not joking.***
+> [!CAUTION]
+> This will TURN OFF over the wire encryption when this Proxmox server sends stuff to other hpn-ssh hosts.
+>
+> If you do this in an environment where security is important, you could very well be fired.  ***Not joking.***
 
 ```
 # mv /bin/ssh /bin/ssh.2
