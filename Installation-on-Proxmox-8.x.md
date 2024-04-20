@@ -84,6 +84,14 @@ LISTEN 0      128             [::]:22           [::]:*    users:(("hpnsshd",pid=
 LISTEN 0      128             [::]:2222         [::]:*    users:(("hpnsshd",pid=6633,fd=4))
 ```
 
+Switch to using `aes256-ctr` by default:
+
+```
+# mv /root/.ssh/config /root/.ssh/config-orig
+# echo "Ciphers aes256-ctr" > /root/.ssh/config
+# chmod 640 /root/.ssh/config
+```
+
 You should now be able to log out, and back in via ssh, with hpn-ssh having transparently taken over the duties of the ssh daemon.
 
 ---
