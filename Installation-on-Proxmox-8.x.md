@@ -127,7 +127,7 @@ This *will probably* break future upgrades of the ssh package though, so maybe d
 # ln -s hpnscp scp
 ```
 
-# VERY dangerous stuff below this.  DO NOT do this in a production environment
+# VERY dangerous stuff below this.  DO NOT do this in a security sensitive environment
 
 > [!IMPORTANT]
 > If you're just trying to increase VM migration speeds, and you don't need to worry about security, then Proxmox already has an "insecure"
