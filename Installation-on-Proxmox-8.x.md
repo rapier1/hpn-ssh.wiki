@@ -98,7 +98,7 @@ You should now be able to log out, and back in via ssh, with hpn-ssh having tran
 
 # Potentially dangerous stuff below here #
 
-You can replace the existing `ssh` client commands with their `hpn-ssh` equivalent, which will then by used by Proxmox for transferring disk snapshots, live migrations (etc) between the nodes:
+You can replace the existing `ssh` client commands with their `hpn-ssh` equivalent, which will then be used by Proxmox for transferring disk snapshots, live migrations (etc) between the nodes:
 
 This *will probably* break future upgrades of the ssh package though, so maybe don't do it in production environments unless you're ok with that and can fix things.
 
