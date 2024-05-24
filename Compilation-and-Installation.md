@@ -37,7 +37,7 @@ authentication, Kerberos, graphical password tools, etc.
 
 ### Step 4: Build the configure file
 
-> `generate ./configure with “autoreconf -f -i"`
+Generate ./configure with “autoreconf -f -i"
 
 
 ### Step 5: Configuration
@@ -49,7 +49,7 @@ either no additional configuration options or modifying the prefix will suffice.
 
 ### Step 6: Make
 
-Make the application with `make -j[<em>num cores</em>]`. So if you have an 8 core system
+Make the application with `make -j[num cores]`. So if you have an 8 core system
 you’d use `make -j8`
 
 ### Step 7: Installation
