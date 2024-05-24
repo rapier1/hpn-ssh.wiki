@@ -37,7 +37,7 @@ authentication, Kerberos, graphical password tools, etc.
 
 ### Step 4: Build the configure file
 
-Generate ./configure with “autoreconf -f -i"
+Generate ./configure with `autoreconf -f -i`
 
 
 ### Step 5: Configuration
